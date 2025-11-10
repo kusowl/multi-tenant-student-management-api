@@ -3,7 +3,7 @@ name: Laravel App Autodeploy
 on:
   push:
     branches:
-      - development   # Trigger deploy only when pushing to development branch
+      - main   # Trigger deploy only when pushing to development branch
 
 jobs:
   deploy:
