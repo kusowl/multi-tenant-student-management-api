@@ -1,4 +1,4 @@
-name: Auto Deploy to cPanel
+name: Laravel App Autodeploy
 
 on:
   push:
