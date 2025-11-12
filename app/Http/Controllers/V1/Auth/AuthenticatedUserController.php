@@ -30,7 +30,7 @@ class AuthenticatedUserController extends Controller
             return response()->json([
                 'user' => new UserResource($user),
                 'token' => $token,
-                'token_type' => 'Bearer',
+                'tokenType' => 'Bearer',
             ], 200);
         }
 
