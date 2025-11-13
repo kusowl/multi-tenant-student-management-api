@@ -7,7 +7,7 @@ use Illuminate\Foundation\Http\FormRequest;
 class LoginUserRequest extends FormRequest
 {
     /**
-     * Determine if the user is authorized to make this request.
+     *  Only users that are not logged in can make this request.
      */
     public function authorize(): bool
     {

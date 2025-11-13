@@ -21,16 +21,16 @@ class CheckSanctumTokenExpiration
         if ($token) {
             $accessToken = PersonalAccessToken::findToken($token);
 
-            if($accessToken ){
+            if ($accessToken) {
                 // Affect only to those token which has expiration set.
                 if ($accessToken->expires_at && $accessToken->expires_at->isPast()) {
                     $accessToken->delete();
+
                     return response()->json(['message' => 'Token expired'], 401);
                 }
-            }
-            else{
+            } else {
                 return response()->json([
-                    'message' => 'Invalid Token'
+                    'message' => 'Invalid token',
                 ], 404);
             }
         }
