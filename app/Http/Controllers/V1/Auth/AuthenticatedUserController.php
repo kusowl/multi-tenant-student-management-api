@@ -25,7 +25,7 @@ class AuthenticatedUserController extends Controller
             $user->tokens()->delete();
 
             // Not specifying abilities for now
-            $token = $user->createToken('api-token', ['*'])->plainTextToken;
+            $token = $user->createToken('api-token', ['*'], now()->addHours(24))->plainTextToken;
 
             return response()->json([
                 'user' => new UserResource($user),
