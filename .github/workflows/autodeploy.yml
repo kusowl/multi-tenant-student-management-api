@@ -3,7 +3,7 @@ name: Laravel App Autodeploy
 on:
   push:
     branches:
-      - main   # Trigger deploy only when pushing to development branch
+      - main  # Trigger deploy only when pushing to the main branch
 
 jobs:
   deploy:
@@ -23,10 +23,10 @@ jobs:
           local-dir: ./
           server-dir: ./
           exclude: |
-            **/.git*
+            **/.git/**
             **/.github/**
             **/node_modules/**
             **/tests/**
             **/vendor/**
-            .env
-            .ftp-deploy-sync-state.json
+            **/.env
+            **/.ftp-deploy-sync-state.json
