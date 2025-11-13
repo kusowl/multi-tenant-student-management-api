@@ -26,27 +26,34 @@ class RegisteredUserController extends Controller
     public function __invoke(SaveUserRequest $request): JsonResponse|UserResource
     {
         $userData = $request->validated();
+        try {
 
-        $user = new User;
-        $user->email = $userData['email'];
-        $user->name = $userData['name'];
-        $user->password = Hash::make($userData['password']);
+            $user = new User;
+            $user->email = $userData['email'];
+            $user->name = $userData['name'];
+            $user->password = Hash::make($userData['password']);
 
-        if ($user->save()) {
-            /*
-             * Refresh the user instance to ensure all attributes are up to date.
-             * Otherwise, is_verified stays null in response.
-             */
+            if (! $user->save()) {
+                return response()->json([
+                    'message' => 'Unable to register the user.',
+                ], 500);
+            }
+
+            // Refresh the user instance to ensure all attributes are up to date.
+            // Otherwise, is_verified stays null in response.
             $user->refresh();
 
             // Send the email verification link
             event(new Registered($user));
 
-            return new UserResource($user);
-        }
+            return response()->json([
+                'user' => new UserResource($user),
+            ], 201);
 
-        return response()->json([
-            'error' => 'Unable to register the user.',
-        ], 500);
+        } catch (\Throwable $e) {
+            return response()->json([
+                'message' => 'Something went wrong.',
+            ], 500);
+        }
     }
 }
