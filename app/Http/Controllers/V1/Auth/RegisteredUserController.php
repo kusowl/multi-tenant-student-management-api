@@ -8,6 +8,7 @@ use App\Http\Resources\V1\UserResource;
 use App\Models\User;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 
 /*
@@ -32,27 +33,36 @@ class RegisteredUserController extends Controller
             $user->email = $userData['email'];
             $user->name = $userData['name'];
             $user->password = Hash::make($userData['password']);
+            try {
+                DB::beginTransaction();
+                if (! $user->save()) {
+                    return response()->json([
+                        'message' => 'Unable to register the user.',
+                    ], 500);
+                }
 
-            if (! $user->save()) {
+                // Refresh the user instance to ensure all attributes are up to date.
+                // Otherwise, is_verified stays null in response.
+                $user->refresh();
+
+                // Send the email verification link
+                event(new Registered($user));
+                DB::commit();
+
+                return response()->json([
+                    'user' => new UserResource($user),
+                ], 201);
+            } catch (\Throwable $e) {
+                DB::rollBack();
+
                 return response()->json([
                     'message' => 'Unable to register the user.',
                 ], 500);
             }
-
-            // Refresh the user instance to ensure all attributes are up to date.
-            // Otherwise, is_verified stays null in response.
-            $user->refresh();
-
-            // Send the email verification link
-            event(new Registered($user));
-
-            return response()->json([
-                'user' => new UserResource($user),
-            ], 201);
-
         } catch (\Throwable $e) {
             return response()->json([
                 'message' => 'Something went wrong.',
+                'error' => $e->getMessage(),
             ], 500);
         }
     }
