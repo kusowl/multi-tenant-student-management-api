@@ -16,4 +16,5 @@ use Illuminate\Support\Facades\Route;
 Route::group(['prefix' => 'v1', 'namespace' => 'App\Http\Controllers\V1'], function () {
     require __DIR__.'/V1/auth/auth.php';
     require __DIR__.'/V1/auth/guest.php';
+    require __DIR__.'/V1/profile/profile.php';
 });

@@ -26,7 +26,7 @@ class RegisterTest extends TestCase
         ]);
 
         $response->assertStatus(201)
-            ->assertJsonStructure(['data' => ['id', 'email', 'name']]);
+            ->assertJsonStructure(['user' => ['id', 'email', 'name']]);
 
         // This ensures email notification event is sent
         Event::assertDispatched(Registered::class);
@@ -119,7 +119,7 @@ class RegisterTest extends TestCase
             'signature' => 'fake-signature',
         ]);
 
-        $response->assertStatus(403)
+        $response->assertStatus(410)
             ->assertJson(['message' => 'Link expired.']);
     }
 

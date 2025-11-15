@@ -1,0 +1,117 @@
+<?php
+
+namespace App\Http\Controllers\V1\Profile;
+
+use App\Http\Controllers\Controller;
+use App\Http\Requests\V1\Profile\SaveTeacherProfileRequest;
+use App\Http\Resources\V1\TeacherProfileResource;
+use App\Models\TeacherProfile;
+use App\Utils\File;
+
+class TeacherProfileController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     */
+    public function index()
+    {
+        //
+    }
+
+    /**
+     * Returns 422 if validation fail.
+     * Returns TeacherProfileResource if student profile created successfully.
+     */
+    public function store(SaveTeacherProfileRequest $request)
+    {
+        try {
+            if ($request->user()->teacherProfile()->exists()) {
+                return response()->json([
+                    'message' => 'Profile already exists.',
+                ], 409);
+            }
+
+            $data = $request->all();
+            $data['user_id'] = $request->user()->id;
+
+            if ($request->hasFile('image')) {
+                $data['image'] = File::upload($request->file('image'), 'uploads/profile-images');
+            }
+
+            $profile = new TeacherProfileResource(TeacherProfile::create($data));
+
+            return response()->json([
+                'profile' => $profile,
+                'message' => 'Profile created successfully.',
+            ], 201);
+
+        } catch (\Throwable $e) {
+            return response()->json([
+                'message' => 'Something went wrong.',
+                'error' => $e->getMessage(),
+            ], 500);
+        }
+    }
+
+    public function show(TeacherProfile $teacher)
+    {
+        try {
+            return response()->json([
+                'profile' => new TeacherProfileResource(
+                    $teacher->load('user')
+                ),
+            ], 200);
+        } catch (\Throwable $e) {
+            return response()->json([
+                'message' => 'Something went wrong.',
+            ], 500);
+        }
+    }
+
+    public function update(SaveTeacherProfileRequest $request)
+    {
+        try {
+            $profile = $request->user()->teacherProfile;
+            $data = $request->validated();
+
+            if ($profile->image && ! $request->hasFile('image')) {
+                File::delete($profile->image);
+                $data['image'] = null;
+            }
+
+            if ($request->hasFile('image')) {
+                if ($profile->image) {
+                    File::delete($profile->image);
+                }
+                $data['image'] = File::upload($request->file('image'), 'uploads/profile-images');
+            }
+
+            $profile->update($data);
+
+            return response()->json([
+                'profile' => new TeacherProfileResource($profile->refresh()),
+                'message' => 'Profile updated successfully.',
+            ], 200);
+
+        } catch (\Throwable $e) {
+            return response()->json([
+                'message' => 'Something went wrong.',
+            ], 500);
+        }
+    }
+
+    public function destroy(TeacherProfile $teacher)
+    {
+        try {
+            $teacher->delete();
+
+            return response()->json([
+                'message' => 'Teacher profile deleted successfully.',
+            ], 200);
+        } catch (\Throwable $e) {
+            return response()->json([
+                'message' => 'Something went wrong.',
+            ], 500);
+        }
+    }
+}

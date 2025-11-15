@@ -1,6 +1,6 @@
 <?php
 
-namespace app\Http\Requests\V1\Auth;
+namespace App\Http\Requests\V1\Auth;
 
 use Illuminate\Foundation\Http\FormRequest;
 
@@ -23,7 +23,7 @@ class SaveUserRequest extends FormRequest
     {
         return [
             'name' => ['required', 'min:3', 'max:256'],
-            'email' => ['required', 'min:3', 'max:256', 'unique:users'],
+            'email' => ['required', 'min:3', 'max:256', 'email', 'unique:users'],
             'password' => ['required', 'min:6', 'max:50', 'confirmed'],
         ];
     }

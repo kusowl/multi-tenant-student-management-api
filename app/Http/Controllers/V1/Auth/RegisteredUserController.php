@@ -6,8 +6,10 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\V1\Auth\SaveUserRequest;
 use App\Http\Resources\V1\UserResource;
 use App\Models\User;
-use Illuminate\Auth\Events\Registered;
+use App\Notifications\SendOtpNotification;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 
 /*
@@ -26,27 +28,48 @@ class RegisteredUserController extends Controller
     public function __invoke(SaveUserRequest $request): JsonResponse|UserResource
     {
         $userData = $request->validated();
+        try {
 
-        $user = new User;
-        $user->email = $userData['email'];
-        $user->name = $userData['name'];
-        $user->password = Hash::make($userData['password']);
+            $user = new User;
+            $user->email = $userData['email'];
+            $user->name = $userData['name'];
+            $user->password = Hash::make($userData['password']);
+            try {
+                DB::beginTransaction();
+                if (! $user->save()) {
+                    return response()->json([
+                        'message' => 'Unable to register the user.',
+                    ], 500);
+                }
 
-        if ($user->save()) {
-            /*
-             * Refresh the user instance to ensure all attributes are up to date.
-             * Otherwise, is_verified stays null in response.
-             */
-            $user->refresh();
+                // Refresh the user instance to ensure all attributes are up to date.
+                // Otherwise, is_verified stays null in response.
+                $user->refresh();
 
-            // Send the email verification link
-            event(new Registered($user));
+                // Generate OTP
+                $otp = rand(100000, 999999);
+                Cache::put('otp_'.$user->id, $otp, now()->addMinutes((int) config('app.otp_lifespan')));
 
-            return new UserResource($user);
+                // Notify otp in mail
+                $user->notify(new SendOtpNotification($otp));
+
+                DB::commit();
+
+                return response()->json([
+                    'user' => new UserResource($user),
+                ], 201);
+            } catch (\Throwable $e) {
+                DB::rollBack();
+
+                return response()->json([
+                    'message' => 'Unable to register the user.',
+                ], 500);
+            }
+        } catch (\Throwable $e) {
+            return response()->json([
+                'message' => 'Something went wrong.',
+                'error' => $e->getMessage(),
+            ], 500);
         }
-
-        return response()->json([
-            'error' => 'Unable to register the user.',
-        ], 500);
     }
 }

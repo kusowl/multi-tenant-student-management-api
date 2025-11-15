@@ -185,4 +185,6 @@ return [
         // 'Example' => App\Facades\Example::class,
     ])->toArray(),
 
+    'otp_lifespan' => env('OTP_LIFESPAN', 10),
+
 ];
