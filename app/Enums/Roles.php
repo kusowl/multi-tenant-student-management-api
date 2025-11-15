@@ -6,6 +6,7 @@ enum Roles: string
 {
     case Teacher = 'teacher';
     case Student = 'student';
+    case Institute = 'institute';
 
     public static function toArray(): array
     {

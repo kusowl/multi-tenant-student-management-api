@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\V1\Profile\InstituteProfileController;
 use App\Http\Controllers\V1\Profile\RoleController;
 use App\Http\Controllers\V1\Profile\StudentProfileController;
 use App\Http\Controllers\V1\Profile\TeacherProfileController;
@@ -10,5 +11,6 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::apiResource('/role', RoleController::class);
         Route::apiResource('/students', StudentProfileController::class);
         Route::apiResource('/teachers', TeacherProfileController::class);
+        Route::apiResource('/institutes', InstituteProfileController::class);
     });
 });
