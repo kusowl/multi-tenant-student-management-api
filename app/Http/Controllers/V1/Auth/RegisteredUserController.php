@@ -6,8 +6,9 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\V1\Auth\SaveUserRequest;
 use App\Http\Resources\V1\UserResource;
 use App\Models\User;
-use Illuminate\Auth\Events\Registered;
+use App\Notifications\SendOtpNotification;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 
@@ -45,8 +46,13 @@ class RegisteredUserController extends Controller
                 // Otherwise, is_verified stays null in response.
                 $user->refresh();
 
-                // Send the email verification link
-                event(new Registered($user));
+                // Generate OTP
+                $otp = rand(100000, 999999);
+                Cache::put('otp_'.$user->id, $otp, now()->addMinutes((int) config('app.otp_lifespan')));
+
+                // Notify otp in mail
+                $user->notify(new SendOtpNotification($otp));
+
                 DB::commit();
 
                 return response()->json([
