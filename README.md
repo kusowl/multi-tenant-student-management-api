@@ -119,3 +119,228 @@ Auth endpoints
 
         429 Too Many Requests
         Throttle limit hit (max 6 sends/min).
+7. POST `user/profile/roles` -  assign a role to a user
+    
+    Parameters (JSON body):
+        
+        role - string - student/teacher/institute
+
+8. GET `user/profile/students/{id}` - Gets Profile details of a Student
+   
+    Parameters:
+
+        id - required - User id of student role.
+
+9. POST `user/profile/students` - Completes profile details of Student role
+    
+    Parameters (JSON body):
+
+        image — file — optional
+        Must be an image. Maximum size: 2MB.
+
+        dob — date — required
+        Must be a valid date and must be before today.
+
+        gender — string — required
+        Allowed values: male, female, other.
+
+        phone — string — required
+        Maximum length: 20 characters.
+
+        address — string — required
+        Maximum length: 500 characters.
+
+        grade — string — required
+        Maximum length: 50 characters.
+
+        school — string — required
+        Maximum length: 255 characters.
+
+        parentName — string — required
+        Maximum length: 255 characters.
+
+        parentPhone — string — required
+        Maximum length: 20 characters. 
+10. PATCH `user/profile/students` - Updates profile details of Student role
+
+    Parameters (JSON body):
+
+         image — file — optional
+         Must be an image. Maximum size: 2MB.
+
+         dob — date — optional  
+         Must be a valid date and must be before today.
+
+         gender — string — optional 
+         Allowed values: male, female, other.
+
+         phone — string — optional
+         Maximum length: 20 characters.
+
+         address — string — optional
+         Maximum length: 500 characters.
+
+         grade — string — optional
+         Maximum length: 50 characters.
+
+         school — string — optional
+         Maximum length: 255 characters.
+
+         parentName — string — optional
+         Maximum length: 255 characters.
+
+         parentPhone — string — optional
+         Maximum length: 20 characters. 
+11. DELETE `user/profile/students/{id}` - Delete Profile of a Student
+
+    Parameters:
+
+         id - required - User id of student role.
+
+12. GET `user/profile/teachers/{id}` - Gets Profile details of a Teacher
+
+    Parameters:
+
+         id - required - User id of Teacher role.
+
+13. POST `user/profile/teachers` - Completes profile details of Teacher role
+
+    Parameters (JSON body):
+
+        image — file — optional
+        Must be an image file. Maximum size: 2MB.
+
+        dob — date —required
+        Must be a valid date and before today.
+
+        gender — string —required
+        Allowed values:
+
+        male, female, other
+
+        phone — string —required
+        Maximum length: 20 characters.
+
+        address — string —required
+        Maximum length: 500 characters.
+
+        subject — string —required
+        Maximum length: 255 characters.
+
+        experienceYears — integer —required
+        Value must be between 0 and 80.
+
+        qualification — string —required
+        Maximum length: 255 characters.
+
+        bio — string —required
+        Maximum length: 1000 characters.
+14. PATCH `user/profile/teachers` - Updates profile details of Teacher role
+
+    Parameters (JSON body):
+
+        image — file — optional
+        Must be an image file. Maximum size: 2MB.
+
+        dob — date — optional
+        Must be a valid date and before today.
+
+        gender — string — optional
+        Allowed values:
+        male, female, other
+
+        phone — string — optional
+        Maximum length: 20 characters.
+
+        address — string — optional
+        Maximum length: 500 characters.
+
+        subject — string — optional
+        Maximum length: 255 characters.
+
+        experienceYears — integer — optional
+        Value must be between 0 and 80.
+
+        qualification — string — optional
+        Maximum length: 255 characters.
+
+        bio — string — optional
+        Maximum length: 1000 characters 
+15. DELETE `user/profile/teachers/{id}` - Delete Profile of a Teacher
+
+    Parameters:
+
+         id -required - User id of Teacher role.
+16. GET `user/profile/institutes/{id}` - Gets Profile details of a Institute
+
+    Parameters:
+
+         id -required - User id of Institute role.
+
+17. POST `user/profile/institutes` - Completes profile details of Institute role
+
+    Parameters (JSON body):
+
+        image — file — optional
+        Must be an image file. Maximum size: 2MB.
+
+        instituteName — string — required 
+        Maximum length: 255 characters.
+
+        registrationNumber — string — required 
+        Maximum length: 100 characters.
+
+        ownerName — string — required 
+        Maximum length: 255 characters.
+
+        phone — string — required 
+        Maximum length: 20 characters.
+
+        address — string — required 
+        Maximum length: 500 characters.
+
+        establishedYear — integer — required 
+        Must be between:
+
+        1800 (minimum)
+
+        current year - current date - (maximum)
+
+        website — string (URL) — optional
+        Must be a valid URL. Maximum length: 255 characters.
+18. PATCH `user/profile/institutes` - Updates profile details of Institute role
+
+    Parameters (JSON body):
+
+        image — file — optional
+        Must be an image file. Maximum size: 2MB.
+
+        instituteName — string — optional
+        Maximum length: 255 characters.
+
+        registrationNumber — string — optional
+        Maximum length: 100 characters.
+
+        ownerName — string — optional
+        Maximum length: 255 characters.
+
+        phone — string — optional
+        Maximum length: 20 characters.
+
+        address — string — optional
+        Maximum length: 500 characters.
+
+        establishedYear — integer — optional
+        Must be between:
+
+        1800 (minimum)
+
+        current year - current date - (maximum)
+
+        website — string (URL) — optional
+        Must be a valid URL. Maximum length: 255 characters.
+19. DELETE `user/profile/institutes/{id}` - Delete Profile of a Institute
+
+    Parameters:
+
+         id - optional - User id of Institute role

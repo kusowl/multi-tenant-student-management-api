@@ -16,7 +16,7 @@ class RoleControllerTest extends TestCase
     /** @test */
     public function guest_cannot_access_role_endpoint()
     {
-        $response = $this->postJson('/api/v1/user/profile/role', [
+        $response = $this->postJson('/api/v1/user/profile/roles', [
             'role' => Roles::Student->value,
         ]);
 
@@ -31,11 +31,11 @@ class RoleControllerTest extends TestCase
         Sanctum::actingAs($user);
 
         // Missing role
-        $response = $this->postJson('/api/v1/user/profile/role', []);
+        $response = $this->postJson('/api/v1/user/profile/roles', []);
         $response->assertStatus(422);
 
         // Invalid role
-        $response = $this->postJson('/api/v1/user/profile/role', [
+        $response = $this->postJson('/api/v1/user/profile/roles', [
             'role' => 'invalid_role',
         ]);
         $response->assertStatus(422);
@@ -48,7 +48,7 @@ class RoleControllerTest extends TestCase
 
         Sanctum::actingAs($user);
 
-        $response = $this->postJson('/api/v1/user/profile/role', [
+        $response = $this->postJson('/api/v1/user/profile/roles', [
             'role' => Roles::Student->value,
         ]);
 
@@ -68,7 +68,7 @@ class RoleControllerTest extends TestCase
 
         Sanctum::actingAs($user);
 
-        $response = $this->postJson('/api/v1/user/profile/role', [
+        $response = $this->postJson('/api/v1/user/profile/roles', [
             'role' => Roles::Student->value,
         ]);
 

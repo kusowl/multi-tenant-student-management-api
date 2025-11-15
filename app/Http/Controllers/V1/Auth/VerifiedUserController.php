@@ -39,7 +39,7 @@ class VerifiedUserController extends Controller
                 $user->save();
             });
 
-            Cache::forget('otp_'.$request->user_id);
+            Cache::forget('otp_'.$user->id);
 
             return response()->json(['message' => 'User verified successfully'], 200);
         } catch (ModelNotFoundException $e) {

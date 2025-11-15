@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::middleware('auth:sanctum')->group(function () {
     Route::group(['prefix' => 'user/profile'], function () {
-        Route::apiResource('/role', RoleController::class);
+        Route::apiResource('/roles', RoleController::class);
         Route::apiResource('/students', StudentProfileController::class);
         Route::apiResource('/teachers', TeacherProfileController::class);
         Route::apiResource('/institutes', InstituteProfileController::class);
