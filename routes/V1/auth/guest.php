@@ -10,7 +10,11 @@ Route::middleware('guest')->group(function () {
 
     Route::post('/login', [AuthenticatedUserController::class, 'store']);
 
-    Route::post('/email/verify', [VerifiedUserController::class, 'show'])->middleware('throttle:6,1')->name('verification.verify');
+    //    Route::post('/email/verify', [VerifiedUserController::class, 'show'])->middleware('throttle:6,1')->name('verification.verify');
+    //
+    //    Route::post('/email/verify/resend', [VerifiedUserController::class, 'resendEmail'])->middleware('throttle:6,1')->name('verification.send');
 
-    Route::post('/email/verify/resend', [VerifiedUserController::class, 'resendEmail'])->middleware('throttle:6,1')->name('verification.send');
+    Route::post('/otp/verify', [VerifiedUserController::class, 'verifyOtp'])->middleware('throttle:6,1')->name('verification.verify');
+
+    Route::post('/otp/resend', [VerifiedUserController::class, 'resendOtp'])->middleware('throttle:6,1')->name('verification.send');
 });

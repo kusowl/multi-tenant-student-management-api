@@ -52,47 +52,70 @@ Prefix: v1
 
 Auth endpoints
 
----
 1. POST `/register` - registers an user
 
    parameters:
 
-   1. email - string - required
-   2. name - string - required
-   3. password - string - required
-   4. password_confirmation -string - required
----
+       1. email - string - required
+       2. name - string - required
+       3. password - string - required
+       4. password_confirmation -string - required
+
 2. POST `/login` - returns a token and User resource
     
     parameters:
 
-    1. email - string - required
-    2. password - string - required
----
-3. POST `/email/verify` - checks and verifies email of user
+        1. email - string - required
+        2. password - string - required
 
-    parameters:
-
-    1. id - integer - required
-   2. hash - string - required
-   3. signature - string - required
-   4. expires - integer - required
----
-4. POST `email/verify/resend` - resends verification email 
-
-    parameters:
-
-    1. email - string - required
----
-5. GET `/user` - returns a User resource
+3. GET `/user` - returns a User resource
 
     parameters: none
     
-    `requires bearer token`
----
-6. DELETE `/logout` - logout the user
+        requires bearer token
+
+4. DELETE `/logout` - logout the user
 
     parameters: none
 
-    `requires bearer token`
----
+        requires bearer token
+
+5. POST `/otp/verify` — verifies the OTP sent to the user
+
+    Checks whether the OTP is valid and marks the user as verified if correct.
+
+    Parameters (JSON body):
+
+        email — string — required
+        The email address of the user.
+
+        otp — string — required
+        The 6-digit OTP sent to the user.
+
+    Responses
+
+        200 OK
+        OTP verified successfully. User is now verified.
+
+        422 Unprocessable Entity
+        Missing or invalid input.
+
+        429 Too Many Requests
+        Throttle limit hit (max 6 attempts/min).
+
+6. POST `/otp/resend` — resends a fresh OTP to the user
+
+    Triggers sending a new OTP to the user’s email.
+
+    Parameters (JSON body):
+
+        email — string — required
+        Email address where OTP will be sent.
+
+    Responses
+
+        200 OK
+        A new OTP has been sent (even if email does not exist for security reasons).
+
+        429 Too Many Requests
+        Throttle limit hit (max 6 sends/min).
