@@ -22,24 +22,16 @@ class RoleController extends Controller
      */
     public function store(SaveRoleRequest $request)
     {
-        // This make sures that request has all the necessary parameters.
-        // If not an error with 422 code is returned.
         $data = $request->validated();
 
-        try {
-            // For a safer mapping we are coveting the value to an enum first.
-            $role = Roles::from($data['role']);
-            $request->user()->assignRole($role->value);
+        // For a safer mapping we are coveting the value to an enum first.
+        $role = Roles::from($data['role']);
+        $request->user()->assignRole($role->value);
 
-            return response()->json([
-                'message' => 'Assigned role to the user',
-            ], 201);
+        return response()->json([
+            'message' => 'Assigned role to the user',
+        ], 200);
 
-        } catch (\Throwable $e) {
-            return response()->json([
-                'message' => 'Something gone wrong while assigning role.',
-            ], 500);
-        }
     }
 
     /**

@@ -11,7 +11,7 @@ use App\Utils\File;
 class InstituteProfileController extends Controller
 {
     /**
-     * Display a listing of the resource.
+     *  Complete a user profile as a institute
      */
     public function index()
     {
@@ -19,8 +19,7 @@ class InstituteProfileController extends Controller
     }
 
     /**
-     * Returns 422 if validation fail.
-     * Returns InstituteProfileResource if student profile created successfully.
+     *  Complete a user profile as a institute
      */
     public function store(SaveInstituteProfileRequest $request)
     {

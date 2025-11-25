@@ -26,7 +26,7 @@ class SaveInstituteProfileRequest extends FormRequest
 
         return [
             'image' => ['sometimes', 'file', 'image', 'max:2048'],
-            'instituteName' => [$opt, 'string', 'max:255'],
+            'name' => [$opt, 'string', 'max:255'],
             'registrationNumber' => [$opt, 'string', 'max:100'],
             'ownerName' => [$opt, 'string', 'max:255'],
             'phone' => [$opt, 'string', 'max:20'],
@@ -44,7 +44,7 @@ class SaveInstituteProfileRequest extends FormRequest
         }
 
         $this->merge([
-            'institute_name' => $this->instituteName ?? $profile?->institute_name,
+            'institute_name' => $this->name ?? $profile?->name,
             'registration_number' => $this->registrationNumber ?? $profile?->registration_number,
             'owner_name' => $this->ownerName ?? $profile?->owner_name,
             'established_year' => $this->establishedYear ?? $profile?->established_year,
