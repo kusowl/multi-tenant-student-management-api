@@ -344,3 +344,144 @@ Auth endpoints
     Parameters:
 
          id - optional - User id of Institute role
+
+20. GET `institute/{institute}/batches/` GET all batches
+    Parameters:
+
+        institute: id of user with institute profile
+21. GET `institute/{institute}/batches/{batch}` GET details of specific batch
+    Parameters:
+
+        institute: id of user with institute profile
+        batch: id of batch
+
+22. POST `institute/{institute}/batches` - Create a new batch
+    Parameters:
+
+        institute: id of user with institute profile
+    Parameters (JSON body)
+
+        name — string — required
+
+             Maximum length: 100 characters.
+
+             Minimum length: 3 characters.
+
+             Must be unique in for the current user's institute profile.
+
+        description — string — required
+
+             Maximum length: 300 characters.
+
+             Minimum length: 3 characters.
+
+        image — file — optional
+
+             Must be an image file.
+
+             Maximum size: 2048 KB (2MB).
+
+        capacity — number — required
+
+             Must be a strict numeric value.
+
+             Must be between: 1 (minimum) and 1000 (maximum).
+
+        mode — string — required
+
+             Must be one of ('offline','online','hybrid')
+
+        status — string — required
+
+             Must be one of ('running','pending','on-hold','un-posted','cancelled','suspended').
+
+        duration — number — required
+
+             Must be a strict numeric value.
+
+             Must be between: 0 (minimum) and 120 (maximum).
+
+        startDate — string (date) — required
+
+             Must be a valid date in the format: YYYY-MM-DD.
+
+        endDate — string (date) — optional
+
+             Must be a valid date in the format: YYYY-MM-DD.
+
+             Must be the same as or after the startDate.
+
+        currentPrice — number — required
+
+             Must be a strict numeric value.
+
+             Must be 0 or greater (minimum).
+23. PATCH/PUT `institute/{institute}/batches/{batch}`
+    Parameters:
+
+        institute: id of user with institute profile
+        batch: id of batch
+
+    Parameters(JSON Body):
+
+        name — string — required
+
+            Maximum length: 100 characters.
+
+            Minimum length: 3 characters.
+
+            Must be unique for the current user's institute profile, excluding the batch currently being updated (identified by the route parameter).
+
+        description — string — required
+
+            Maximum length: 300 characters.
+
+            Minimum length: 3 characters.
+
+        image — file — optional
+
+            Must be an image file.
+
+            Maximum size: 2048 KB (2MB).
+
+        capacity — number — required
+
+            Must be a strict numeric value.
+
+            Must be between: 1 (minimum) and 1000 (maximum).
+
+        mode — string — required
+
+            Must be one of ('offline','online','hybrid').
+
+        status — string — required
+
+            Must be one of the ('running','pending','on-hold','un-posted','cancelled','suspended') .
+
+        duration — number — required
+
+            Must be a strict numeric value.
+
+            Must be between: 1 (minimum) and 120 (maximum). 
+
+        startDate — string (date) — required
+
+            Must be a valid date in the format: YYYY-MM-DD.
+
+        endDate — string (date) — optional
+
+            Must be a valid date in the format: YYYY-MM-DD.
+
+            Must be the same as or after the startDate.
+
+        currentPrice — number — required
+
+            Must be a strict numeric value.
+
+            Must be 0 or greater (minimum).
+
+24. DELETE `institute/{institute}/batches/{batch}` DELETE details of specific batch
+    Parameters:
+
+        institute: id of user with institute profile
+        batch: id of batch
