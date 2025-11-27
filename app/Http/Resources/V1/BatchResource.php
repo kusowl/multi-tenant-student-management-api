@@ -18,7 +18,7 @@ class BatchResource extends JsonResource
             'id' => $this->id,
             'name' => $this->name,
             'description' => $this->description,
-            'image' => $this->image, // Assuming 'image' stores a path and you want a full URL
+            'image' => $this->image,
             'instituteProfileId' => $this->institute_profile_id,
             'code' => $this->code,
             'capacity' => $this->capacity,

@@ -26,13 +26,13 @@ A web application built with the [Laravel](https://laravel.com) framework — fa
 
 ## Tech Stack
 
-| Component | Description |
-|------------|-------------|
-| **Framework** | Laravel |
-| **Language** | PHP 8.2+ |
-| **Database** | MySQL / MariaDB |
+| Component | Description                    |
+|------------|--------------------------------|
+| **Framework** | Laravel 12                      |
+| **Language** | PHP 8.3+                       |
+| **Database** | MySQL / MariaDB                |
 | **Frontend** | (Optional) React / Vue / Blade |
-| **Deployment** | GitHub Actions + cPanel FTP |
+| **Deployment** | GitHub Actions + cPanel FTP    |
 
 ---
 

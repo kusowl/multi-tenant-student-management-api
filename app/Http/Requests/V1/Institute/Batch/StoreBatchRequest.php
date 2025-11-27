@@ -37,9 +37,9 @@ class StoreBatchRequest extends FormRequest
             'mode' => ['required', Rule::in(BatchModes::toArray())],
             'status' => ['required', Rule::in(BatchStatus::toArray())],
             'duration' => ['required', 'numeric:strict', 'min:0', 'max:120'],
-            'start_date' => ['required', 'date_format:Y-m-d'],
-            'end_date' => ['sometimes', 'date_format:Y-m-d', 'after_or_equal:start_date'],
-            'current_price' => ['required', 'numeric:strict', 'min:0'],
+            'startDate' => ['required', 'date_format:Y-m-d'],
+            'endDate' => ['sometimes', 'date_format:Y-m-d', 'after_or_equal:start_date'],
+            'currentPrice' => ['required', 'numeric:strict', 'min:0'],
         ];
     }
 

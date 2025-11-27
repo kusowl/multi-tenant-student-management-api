@@ -6,7 +6,6 @@ use App\Enums\BatchPermissions;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\V1\Institute\Batch\StoreBatchRequest;
 use App\Http\Requests\V1\Institute\Batch\UpdateBatchRequest;
-use App\Http\Resources\V1\BatchCollection;
 use App\Http\Resources\V1\BatchResource;
 use App\Models\Batch;
 use App\Models\InstituteProfile;
@@ -14,20 +13,22 @@ use App\Utils\Huid;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Throwable;
 
 class BatchController extends Controller
 {
     /**
-     * TODO: Have user permission
+     * List all batches under an institute
      */
     public function index(InstituteProfile $institute)
     {
-        return new BatchCollection($institute->batches);
+        // @internal TODO:Check user permission
+
+        return BatchResource::collection($institute->batches);
     }
 
     /**
-     * Returns 422 if validation fail.
-     * Returns InstituteProfileResource if student profile created successfully.
+     * Create a batch under institute
      */
     public function store(StoreBatchRequest $request, InstituteProfile $institute)
     {
@@ -54,7 +55,7 @@ class BatchController extends Controller
             DB::commit();
 
             return new BatchResource($batch);
-        } catch (\Throwable $e) {
+        } catch (Throwable $e) {
             DB::rollBack();
             Log::error($e->getMessage());
             Log::error($e->getTraceAsString());
@@ -66,7 +67,7 @@ class BatchController extends Controller
     }
 
     /**
-     * Display the specified resource.
+     * Show batch
      */
     public function show(InstituteProfile $institute, Batch $batch)
     {
@@ -80,7 +81,7 @@ class BatchController extends Controller
     }
 
     /**
-     * Update the specified resource in storage.
+     * Update batch
      */
     public function update(UpdateBatchRequest $request, Batch $batch)
     {
@@ -103,7 +104,7 @@ class BatchController extends Controller
 
             return new BatchResource($batch);
 
-        } catch (\Throwable $e) {
+        } catch (Throwable $e) {
             DB::rollBack();
             Log::error($e->getMessage());
             Log::error($e->getTraceAsString());
@@ -116,7 +117,7 @@ class BatchController extends Controller
     }
 
     /**
-     * Remove the specified resource from storage.
+     * Delete batch
      */
     public function destroy(InstituteProfile $institute, Batch $batch)
     {

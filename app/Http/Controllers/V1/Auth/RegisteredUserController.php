@@ -11,6 +11,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
 
 /*
  * This controller is invokable because it has a single responsibility: handling user registration.
@@ -60,6 +61,8 @@ class RegisteredUserController extends Controller
                 ], 201);
             } catch (\Throwable $e) {
                 DB::rollBack();
+                Log::error($e->getMessage());
+                Log::error($e->getTraceAsString());
 
                 return response()->json([
                     'message' => 'Unable to register the user.',
