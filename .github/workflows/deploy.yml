@@ -1,0 +1,49 @@
+name: Deploy Laravel to cPanel via SSH
+
+on:
+  push:
+    branches:
+      - main
+  # Allows you to run the workflow manually from the Actions tab in GitHub
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy via SSH and Run Commands
+        uses: appleboy/ssh-action@v1.2.3
+        with:
+          # Use secrets stored in the GitHub repository settings
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USERNAME }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          # Timeout for the SSH connection
+          timeout: 60s
+
+          # The remote script to execute on the cPanel server
+          script: |
+            # 1. Change to the application directory
+            cd api.bms.codespare.in
+
+            echo "Pulling latest code..."
+            git pull origin laravel12-migration
+
+            echo "Installing composer dependencies..."
+            composer install
+
+            echo "Coping environment variables..."
+            cp .env.example .env
+
+            echo "Running Laravel Artisan commands..."
+            php artisan config:cache
+            php artisan route:cache
+            php artisan view:cache
+
+            php artisan migrate --force
+
+            echo "Setting directory permissions..."
+            chmod -R 775 storage bootstrap/cache
+
+            echo "Deployment complete!"
