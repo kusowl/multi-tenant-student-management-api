@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - laravel12-migration
   # Allows you to run the workflow manually from the Actions tab in GitHub
   workflow_dispatch:
 
@@ -27,23 +28,4 @@ jobs:
             # 1. Change to the application directory
             cd api.bms.codespare.in
 
-            echo "Pulling latest code..."
-            git pull origin laravel12-migration
-
-            echo "Installing composer dependencies..."
-            composer install
-
-            echo "Coping environment variables..."
-            cp .env.example .env
-
-            echo "Running Laravel Artisan commands..."
-            php artisan config:cache
-            php artisan route:cache
-            php artisan view:cache
-
-            php artisan migrate --force
-
-            echo "Setting directory permissions..."
-            chmod -R 775 storage bootstrap/cache
-
-            echo "Deployment complete!"
+            ls
