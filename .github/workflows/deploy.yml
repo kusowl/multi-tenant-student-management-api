@@ -27,6 +27,13 @@ jobs:
           # The remote script to execute on the cPanel server
           script: |
             set -e
+
+            # 😭 Defining php version to 8.4, cause cPanel does not respect SSH
+            php() {
+              /opt/cpanel/ea-php84/root/usr/bin/php "$@"
+            }
+
+            # 😎 Fun begins here.. Update the code
             cd ${{ secrets.APP_DIRECTORY }}
             git fetch origin
             git checkout ${{ env.BRANCH }}
