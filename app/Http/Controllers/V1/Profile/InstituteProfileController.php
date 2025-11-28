@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\V1\Profile\SaveInstituteProfileRequest;
 use App\Http\Resources\V1\InstituteProfileResource;
 use App\Models\InstituteProfile;
-use App\Utils\File;
+use App\Services\FileService;
 
 class InstituteProfileController extends Controller
 {
@@ -21,7 +21,7 @@ class InstituteProfileController extends Controller
     /**
      *  Complete a user profile as a institute
      */
-    public function store(SaveInstituteProfileRequest $request)
+    public function store(SaveInstituteProfileRequest $request, FileService $fileService)
     {
         try {
             if ($request->user()->instituteProfile()->exists()) {
@@ -34,7 +34,7 @@ class InstituteProfileController extends Controller
             $data['user_id'] = $request->user()->id;
 
             if ($request->hasFile('image')) {
-                $data['image'] = File::upload($request->file('image'), 'uploads/profile-images');
+                $data['image'] = $fileService->upload($request->file('image'), 'uploads/profile-images');
             }
 
             $profile = new InstituteProfileResource(InstituteProfile::create($data));
@@ -67,7 +67,7 @@ class InstituteProfileController extends Controller
         }
     }
 
-    public function update(SaveInstituteProfileRequest $request)
+    public function update(SaveInstituteProfileRequest $request, FileService $fileService)
     {
         try {
             $profile = $request->user()->instituteProfile;
@@ -75,15 +75,15 @@ class InstituteProfileController extends Controller
 
             // TODO: make it a trait
             if ($profile->image && ! $request->hasFile('image')) {
-                File::delete($profile->image);
+                $fileService->delete($profile->image);
                 $data['image'] = null;
             }
 
             if ($request->hasFile('image')) {
                 if ($profile->image) {
-                    File::delete($profile->image);
+                    $fileService->delete($profile->image);
                 }
-                $data['image'] = File::upload($request->file('image'), 'uploads/profile-images');
+                $data['image'] = $fileService->upload($request->file('image'), 'uploads/profile-images');
             }
 
             $profile->update($data);

@@ -9,7 +9,7 @@ use App\Http\Requests\V1\Institute\Batch\UpdateBatchRequest;
 use App\Http\Resources\V1\BatchResource;
 use App\Models\Batch;
 use App\Models\InstituteProfile;
-use App\Utils\Huid;
+use App\Services\HuidService;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -30,7 +30,7 @@ class BatchController extends Controller
     /**
      * Create a batch under institute
      */
-    public function store(StoreBatchRequest $request, InstituteProfile $institute)
+    public function store(StoreBatchRequest $request, InstituteProfile $institute, HuidService $huidService)
     {
         try {
             $data = $request->validated();
@@ -40,7 +40,7 @@ class BatchController extends Controller
 
             // generate batch code and code_number.
             // Code number is used to generate next batch code
-            [$code, $codeNumber] = Huid::batchCode();
+            [$code, $codeNumber] = $huidService->batchCode();
             $data['code'] = $code;
             $data['code_number'] = $codeNumber;
 

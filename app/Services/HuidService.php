@@ -1,18 +1,18 @@
 <?php
 
-namespace App\Utils;
+namespace App\Services;
 
 use App\Models\Batch;
 use Illuminate\Support\Str;
 
-class Huid
+class HuidService
 {
     /**
      * Generate Code for batch
      *
      * @return array<string, int>
      */
-    public static function batchCode(): array
+    public function batchCode(): array
     {
         $length = 6;
         $prefix = 'BT';
@@ -23,7 +23,7 @@ class Huid
         return [self::builder($prefix, $randPart, $incPart), $incPart];
     }
 
-    protected static function builder(string $prefix, string $randomPart, int $incrementalPart): string
+    protected function builder(string $prefix, string $randomPart, int $incrementalPart): string
     {
         return "#{$prefix}-{$randomPart}{$incrementalPart}";
     }

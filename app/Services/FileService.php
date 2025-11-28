@@ -1,17 +1,17 @@
 <?php
 
-namespace App\Utils;
+namespace App\Services;
 
 use Illuminate\Support\Facades\Storage;
 
-class File
+class FileService
 {
-    public static function upload($file, string $directory = 'uploads', string $disk = 'public'): false|string
+    public function upload($file, string $directory = 'uploads', string $disk = 'public'): false|string
     {
         return $file->store($directory, $disk);
     }
 
-    public static function delete(string $path, string $disk = 'public'): bool
+    public function delete(string $path, string $disk = 'public'): bool
     {
         if (Storage::disk($disk)->exists($path)) {
             return Storage::disk($disk)->delete($path);
@@ -20,7 +20,7 @@ class File
         return false;
     }
 
-    public static function getImage(string $url): string
+    public function getImage(string $url): string
     {
         return asset('storage/'.$url);
     }

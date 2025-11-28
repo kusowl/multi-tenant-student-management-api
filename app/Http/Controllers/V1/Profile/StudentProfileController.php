@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\V1\Profile\SaveStudentProfileRequest;
 use App\Http\Resources\V1\StudentProfileResource;
 use App\Models\StudentProfile;
-use App\Utils\File;
+use App\Services\FileService;
 
 class StudentProfileController extends Controller
 {
@@ -22,7 +22,7 @@ class StudentProfileController extends Controller
      * Returns 422 if validation fail.
      * Returns StudentProfileResource if student profile created successfully.
      */
-    public function store(SaveStudentProfileRequest $request)
+    public function store(SaveStudentProfileRequest $request, FileService $fileService)
     {
         try {
 
@@ -36,7 +36,7 @@ class StudentProfileController extends Controller
             $data['user_id'] = $request->user()->id;
 
             if ($request->hasFile('image')) {
-                $data['image'] = File::upload($request->file('image'), 'uploads/profile-images');
+                $data['image'] = $fileService->upload($request->file('image'), 'uploads/profile-images');
             }
 
             $studentProfile = new StudentProfileResource(StudentProfile::create($data));
@@ -76,7 +76,7 @@ class StudentProfileController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(SaveStudentProfileRequest $request)
+    public function update(SaveStudentProfileRequest $request, FileService $fileService)
     {
         try {
             $profile = $request->user()->studentProfile;
@@ -85,16 +85,16 @@ class StudentProfileController extends Controller
             // TODO: make it a trait
             // If user is deleting existing image
             if ($profile->image != null && ! $request->hasFile('image')) {
-                File::delete($profile->image);
+                $fileService->delete($profile->image);
                 $data['image'] = null;
             }
 
             if ($request->hasFile('image')) {
                 // If user is updating the image then delete the existing image file, else user is uploading image for first time
                 if ($profile->image != null) {
-                    File::delete($profile->image);
+                    $fileService->delete($profile->image);
                 }
-                $data['image'] = File::upload($request->file('image'), 'uploads/profile-images');
+                $data['image'] = $fileService->upload($request->file('image'), 'uploads/profile-images');
             }
 
             $profile->update($data);
