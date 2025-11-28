@@ -8,13 +8,16 @@ on:
   # Allows you to run the workflow manually from the Actions tab in GitHub
   workflow_dispatch:
 
+env:
+  BRANCH: "laravel12-migration"
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
 
     steps:
       - name: Deploy via SSH and Run Commands
-        uses: appleboy/ssh-action@v1.2.3
+        uses: appleboy/ssh-action@master
         with:
           host: ${{ secrets.SSH_HOST }}
           username: ${{ secrets.SSH_USERNAME }}
@@ -23,7 +26,53 @@ jobs:
 
           # The remote script to execute on the cPanel server
           script: |
-            # 1. Change to the application directory
+            set -e
             cd ${{ secrets.APP_DIRECTORY }}
+            git fetch origin
+            git checkout ${{ env.BRANCH }}
 
-            ls -al
+            echo "📦 Installing Composer dependencies..."
+            composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist
+
+            echo "🔧 Running Laravel setup commands..."
+
+            # Run migrations
+            php artisan migrate --force
+
+            # Clear and cache configuration
+            php artisan config:clear
+            php artisan config:cache
+
+            # Clear and cache routes
+            php artisan route:clear
+            php artisan route:cache
+
+            # Clear and cache views
+            php artisan view:clear
+            php artisan view:cache
+
+            # Optimize application
+            php artisan optimize:clear
+            php artisan optimize
+
+            # Clear and cache events (if available)
+            php artisan event:clear || true
+            php artisan event:cache || true
+
+            # Restart queue workers (if using queues)
+            php artisan queue:restart || true
+
+            # Clear application cache
+            php artisan cache:clear
+
+            # Clear OPcache (if available)
+            php artisan opcache:clear || true
+
+            echo "✅ Deployment completed successfully!"
+
+            # Show deployment info
+            echo ""
+            echo "📊 Deployment Information:"
+            echo "   Branch: ${{ env.BRANCH }}"
+            echo "   Commit: $(git rev-parse --short HEAD)"
+            echo "   Date: $(date)"
