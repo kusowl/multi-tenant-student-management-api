@@ -44,7 +44,7 @@ return [
         /*
          * Define the theme of the documentation. Available options are `light`, `dark`, and `system`.
          */
-        'theme' => 'dark',
+        'theme' => 'system',
 
         /*
          * Hide the `Try It` feature. Enabled by default.
@@ -91,7 +91,7 @@ return [
      */
     'servers' => [
         'Live' => 'api',
-        'Prod' => 'https://development.codespare.in/api',
+        'Prod' => 'https://edu.codespare.in/public/api',
     ],
 
     /**
