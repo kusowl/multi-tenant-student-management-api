@@ -76,7 +76,8 @@ jobs:
 
           # The remote script to execute on the cPanel server
           script: |
+            ls -al
             # 1. Change to the application directory
             cd api.bms.codespare.in
 
-            ls
+            ls -al
