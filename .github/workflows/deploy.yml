@@ -16,68 +16,14 @@ jobs:
       - name: Deploy via SSH and Run Commands
         uses: appleboy/ssh-action@v1.2.3
         with:
-          # Use secrets stored in the GitHub repository settings
           host: ${{ secrets.SSH_HOST }}
           username: ${{ secrets.SSH_USERNAME }}
-          # For testing purposes, we're disabling host key checking.
-          key: |
-            -----BEGIN OPENSSH PRIVATE KEY-----
-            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
-            -----END OPENSSH PRIVATE KEY-----
-
-          # Timeout for the SSH connection
+          key: ${{ secrets.SSH_KEY }}
           timeout: 60s
 
           # The remote script to execute on the cPanel server
           script: |
-            ls -al
             # 1. Change to the application directory
-            cd api.bms.codespare.in
+            cd ${{ secrets.APP_DIRECTORY }}
 
             ls -al
