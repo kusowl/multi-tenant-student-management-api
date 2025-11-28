@@ -30,6 +30,7 @@ jobs:
             cd ${{ secrets.APP_DIRECTORY }}
             git fetch origin
             git checkout ${{ env.BRANCH }}
+            git pull origin ${{env.BRANCH}}
 
             echo "📦 Installing Composer dependencies..."
             composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist
@@ -65,13 +66,9 @@ jobs:
             # Clear application cache
             php artisan cache:clear
 
-            # Clear OPcache (if available)
-            php artisan opcache:clear || true
-
             echo "✅ Deployment completed successfully!"
 
             # Show deployment info
-            echo ""
             echo "📊 Deployment Information:"
             echo "   Branch: ${{ env.BRANCH }}"
             echo "   Commit: $(git rev-parse --short HEAD)"
