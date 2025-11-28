@@ -28,6 +28,11 @@ jobs:
           script: |
             set -e
 
+            # 😭 Defining php version to 8.4, cause cPanel does not respect SSH
+            php() {
+              /opt/cpanel/ea-php84/root/usr/bin/php "$@"
+            }
+
             echo "😎 Fun begins here, updating the code..."
             cd ${{ secrets.APP_DIRECTORY }}
             git fetch origin
@@ -35,7 +40,7 @@ jobs:
             git pull origin ${{env.BRANCH}}
 
             echo "📦 Installing Composer dependencies..."
-            composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist --no-progress
+            php /opt/cpanel/composer/bin/composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist --no-progress
 
             echo "🔧 Running Laravel setup commands..."
 
