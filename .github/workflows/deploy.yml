@@ -40,7 +40,7 @@ jobs:
             git pull origin ${{env.BRANCH}}
 
             echo "📦 Installing Composer dependencies..."
-            composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist
+            php /opt/cpanel/composer/bin/composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist
 
             echo "🔧 Running Laravel setup commands..."
 
