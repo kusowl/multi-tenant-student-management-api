@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\V1\Profile\SaveTeacherProfileRequest;
 use App\Http\Resources\V1\TeacherProfileResource;
 use App\Models\TeacherProfile;
-use App\Services\FileService;
+use App\Services\V1\FileService;
 
 class TeacherProfileController extends Controller
 {

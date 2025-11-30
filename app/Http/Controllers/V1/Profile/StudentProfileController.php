@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\V1\Profile\SaveStudentProfileRequest;
 use App\Http\Resources\V1\StudentProfileResource;
 use App\Models\StudentProfile;
-use App\Services\FileService;
+use App\Services\V1\FileService;
 
 class StudentProfileController extends Controller
 {

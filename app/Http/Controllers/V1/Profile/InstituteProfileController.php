@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\V1\Profile\SaveInstituteProfileRequest;
 use App\Http\Resources\V1\InstituteProfileResource;
 use App\Models\InstituteProfile;
-use App\Services\FileService;
+use App\Services\V1\FileService;
 
 class InstituteProfileController extends Controller
 {

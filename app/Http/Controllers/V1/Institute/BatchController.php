@@ -9,7 +9,7 @@ use App\Http\Requests\V1\Institute\Batch\UpdateBatchRequest;
 use App\Http\Resources\V1\BatchResource;
 use App\Models\Batch;
 use App\Models\InstituteProfile;
-use App\Services\HuidService;
+use App\Services\V1\HuidService;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
