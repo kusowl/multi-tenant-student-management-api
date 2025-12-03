@@ -1,0 +1,50 @@
+###
+# Login
+POST {{host}}/api/{{version}}/login
+Accept: application/json
+Content-Type: application/json
+
+{
+    "email": "kushal.saha@example.com",
+    "password": "password"
+}
+
+###
+
+# Register a user
+POST {{host}}/api/{{version}}/register
+Accept: application/json
+Content-Type: application/json
+
+{
+    "name": "Kushal Saha",
+    "email": "kushal.saha@example.com",
+    "password": "password",
+    "password_confirmation": "password"
+}
+
+###
+// Verify an OTP
+POST {{host}}/api/{{version}}/otp/verify
+Accept: application/json
+Content-Type: application/json
+
+{
+    "email": "kushal.saha@example.com",
+    "otp": 900223
+}
+
+###
+// Resend OTP via email
+POST {{host}}/api/{{version}}/otp/resend
+Accept: application/json
+Content-Type: application/json
+
+{
+    "email": "kushal.saha@example.com"
+}
+
+###
+
+
+

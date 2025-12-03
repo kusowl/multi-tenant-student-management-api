@@ -6,9 +6,9 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\V1\Auth\SaveUserRequest;
 use App\Http\Resources\V1\UserResource;
 use App\Models\User;
-use App\Notifications\SendOtpNotification;
+use App\Services\V1\OtpService;
+use Dedoc\Scramble\Attributes\Group;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
@@ -21,12 +21,16 @@ use Illuminate\Support\Facades\Log;
  *
  * Keeping this controller focused ensures a clean separation of concerns and maintainable code.
  */
+
+#[Group('Auth')]
 class RegisteredUserController extends Controller
 {
     /**
-     * Handle the incoming registration request.
+     * Register a new user.
+     *
+     * @unauthenticated
      */
-    public function __invoke(SaveUserRequest $request): JsonResponse|UserResource
+    public function __invoke(SaveUserRequest $request, OtpService $otpService): JsonResponse|UserResource
     {
         $userData = $request->validated();
         try {
@@ -36,6 +40,13 @@ class RegisteredUserController extends Controller
             $user->name = $userData['name'];
             $user->password = Hash::make($userData['password']);
             try {
+                /**
+                 * User registration is a two-step process:
+                 * 1. Create the user record in the database.
+                 * 2. Send an OTP to the user's email address.
+                 *
+                 * If either step fails, we roll back the transaction.
+                 */
                 DB::beginTransaction();
                 if (! $user->save()) {
                     return response()->json([
@@ -47,15 +58,14 @@ class RegisteredUserController extends Controller
                 // Otherwise, is_verified stays null in response.
                 $user->refresh();
 
-                // Generate OTP
-                $otp = rand(100000, 999999);
-                Cache::put('otp_'.$user->id, $otp, now()->addMinutes((int) config('app.otp_lifespan')));
-
-                // Notify otp in mail
-                $user->notify(new SendOtpNotification($otp));
+                $otpService->sendOtp($user);
 
                 DB::commit();
 
+                /**
+                 * Return the newly created user resource.
+                 * An OTP is also sent to the user's email address.
+                 */
                 return response()->json([
                     'user' => new UserResource($user),
                 ], 201);
