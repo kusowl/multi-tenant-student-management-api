@@ -2,50 +2,70 @@
 
 namespace App\Http\Controllers\V1\Auth;
 
+use App\Exceptions\V1\Otp\OtpExpiredException;
+use App\Exceptions\V1\Otp\OtpInvalidException;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\V1\Auth\VerifyEmailRequest;
 use App\Http\Requests\V1\Auth\VerifyOtpRequest;
 use App\Models\User;
-use App\Notifications\SendOtpNotification;
+use App\Services\V1\OtpService;
+use Dedoc\Scramble\Attributes\ExcludeRouteFromDocs;
+use Dedoc\Scramble\Attributes\Group;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Auth\Events\Verified;
-use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 
+#[Group('Auth')]
 class VerifiedUserController extends Controller
 {
+    public function __construct(private readonly OtpService $otpService) {}
+
+    /**
+     * Verify Email using OTP
+     *
+     * @unauthenticated
+     *
+     * @param  VerifyOtpRequest  $request  The request instance containing the email and OTP.
+     */
     public function verifyOtp(VerifyOtpRequest $request)
     {
         try {
-            $cachedOtp = Cache::get('otp_'.$request->id);
+            $user = User::where('email', $request->email)->first();
+            $otp = $request->otp;
 
-            if (! $cachedOtp) {
-                return response()->json(['message' => 'OTP expired'], 410);
+            if (! $user) {
+                throw new OtpInvalidException;
             }
 
-            if ($cachedOtp != $request->otp) {
-                return response()->json(['message' => 'Invalid OTP'], 422);
-            }
-
-            // OTP is correct then verify user
-            $user = User::findOrFail($request->id);
-
-            DB::transaction(function () use ($user) {
+            $this->otpService->verifyOtp($user, $otp);
+            try {
+                DB::beginTransaction();
                 $user->email_verified_at = now();
                 $user->is_verified = true;
                 $user->save();
-            });
+                DB::commit();
 
-            Cache::forget('otp_'.$user->id);
+                return response()->json([
+                    'message' => 'Email verified successfully.',
+                ]);
 
-            return response()->json(['message' => 'User verified successfully'], 200);
-        } catch (ModelNotFoundException $e) {
+            } catch (\Throwable $e) {
+                DB::rollBack();
+
+                return response()->json([
+                    'message' => 'Something went wrong.',
+                ], 500);
+            }
+        } catch (OtpExpiredException $e) {
             return response()->json([
-                'message' => 'User does not exist.',
-            ], 404);
+                'message' => 'Given OTP has expired.',
+            ], 400);
+        } catch (OtpInvalidException $e) {
+            return response()->json([
+                'message' => 'Given OTP is invalid.',
+            ], 400);
         } catch (\Throwable $e) {
             return response()->json([
                 'message' => 'Something gone wrong. Try again',
@@ -53,38 +73,38 @@ class VerifiedUserController extends Controller
         }
     }
 
+    /**
+     * Resend OTP to the user email.
+     *
+     * @unauthenticated
+     *
+     * @param  Request  $request  The HTTP request instance containing the email address.
+     */
     public function resendOtp(Request $request)
     {
-        $request->validate(['email' => ['required', 'email']]);
+        $validated = $request->validate(['email' => ['required', 'email']]);
 
-        $user = User::where('email', $request->email)->first();
-
+        $user = User::where('email', $validated['email'])->first();
         if (! $user) {
-            return response()->json(['message' => 'OTP sent if account exists'], 200);
+            return response()->json(['message' => 'OTP sent if account exists']);
         }
-
-        // Remove old OTP if exist
-        Cache::forget('otp_'.$user->id);
 
         if ($user->is_verified) {
             return response()->json(['message' => 'Email already verified'], 400);
         }
+        try {
+            $this->otpService->sendOtp($user);
 
-        $otp = rand(100000, 999999);
+            return response()->json(['message' => 'OTP sent if account exists']);
 
-        Cache::put(
-            'otp_'.$user->id,
-            $otp,
-            now()->addMinutes(
-                (int) config('app.otp_lifespan')
-            )
-        );
+        } catch (\Throwable $e) {
+            return response()->json(['message' => 'Something went wrong. Try again'], 500);
+        }
 
-        $user->notify(new SendOtpNotification($otp));
-
-        return response()->json(['message' => 'OTP sent if account exists'], 200);
     }
 
+    // Hide this from documentation.
+    #[ExcludeRouteFromDocs]
     public function show(VerifyEmailRequest $request): JsonResponse
     {
         // This make sures that request has all the necessary parameters and link is valid.
@@ -135,6 +155,8 @@ class VerifiedUserController extends Controller
 
     }
 
+    // Hide this from documentation.
+    #[ExcludeRouteFromDocs]
     public function resendEmail(Request $request): JsonResponse
     {
 

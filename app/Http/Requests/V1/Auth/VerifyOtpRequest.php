@@ -2,9 +2,7 @@
 
 namespace App\Http\Requests\V1\Auth;
 
-use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Http\Exceptions\HttpResponseException;
 
 class VerifyOtpRequest extends FormRequest
 {
@@ -24,17 +22,8 @@ class VerifyOtpRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'id' => ['required', 'exists:users'],
+            'email' => ['required'],
             'otp' => ['required', 'digits:6'],
         ];
-    }
-
-    protected function failedValidation(Validator $validator)
-    {
-        throw new HttpResponseException(
-            response()->json([
-                'message' => 'Invalid verification link.',
-            ], 422)
-        );
     }
 }
