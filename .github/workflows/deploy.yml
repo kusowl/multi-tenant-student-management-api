@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
 
 env:
-  BRANCH: "laravel12-migration"
+  BRANCH: "main"
 
 jobs:
   deploy:
