@@ -10,4 +10,8 @@ enum BatchPermissions: string
     case CreateBatch = 'create batch';
     case EditBatch = 'edit batch';
     case DeleteBatch = 'delete batch';
+    case AddStudents = 'add students';
+    case DeleteStudents = 'delete students';
+    case ViewStudents = 'view students';
+    case EditStudents = 'edit students';
 }
