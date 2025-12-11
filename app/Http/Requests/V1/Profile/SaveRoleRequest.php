@@ -8,13 +8,9 @@ use Illuminate\Validation\Rule;
 
 class SaveRoleRequest extends FormRequest
 {
-    /**
-     * If user is logged in
-     * and, do not had role assigned then only request is allowed.
-     */
     public function authorize(): bool
     {
-        return $this->user()->roles->isEmpty();
+        return true;
     }
 
     /**

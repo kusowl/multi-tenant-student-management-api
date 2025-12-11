@@ -7,11 +7,13 @@ use App\Http\Requests\V1\Profile\SaveInstituteProfileRequest;
 use App\Http\Resources\V1\InstituteProfileResource;
 use App\Models\InstituteProfile;
 use App\Services\V1\FileService;
+use Dedoc\Scramble\Attributes\Group;
 
+#[Group('Institute')]
 class InstituteProfileController extends Controller
 {
     /**
-     *  Complete a user profile as a institute
+     *  Get all institutes
      */
     public function index()
     {
@@ -19,7 +21,7 @@ class InstituteProfileController extends Controller
     }
 
     /**
-     *  Complete a user profile as a institute
+     *  Complete institute profile
      */
     public function store(SaveInstituteProfileRequest $request, FileService $fileService)
     {
@@ -52,6 +54,9 @@ class InstituteProfileController extends Controller
         }
     }
 
+    /**
+     * Show institute profile
+     */
     public function show(InstituteProfile $institute)
     {
         try {
@@ -67,6 +72,9 @@ class InstituteProfileController extends Controller
         }
     }
 
+    /**
+     * Update institute profile
+     */
     public function update(SaveInstituteProfileRequest $request, FileService $fileService)
     {
         try {
@@ -100,6 +108,9 @@ class InstituteProfileController extends Controller
         }
     }
 
+    /**
+     *  Delete institute profile
+     */
     public function destroy(InstituteProfile $institute)
     {
         try {

@@ -23,7 +23,9 @@ class RoleController extends Controller
     public function store(SaveRoleRequest $request)
     {
         $data = $request->validated();
-
+        if ($request->user()->roles->isNotEmpty()) {
+            return response()->json(['message' => 'You already have a role.'], 400);
+        }
         // For a safer mapping we are coveting the value to an enum first.
         $role = Roles::from($data['role']);
         $request->user()->assignRole($role->value);
