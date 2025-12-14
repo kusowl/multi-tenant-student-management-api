@@ -7,20 +7,23 @@ use App\Http\Requests\V1\Profile\SaveStudentProfileRequest;
 use App\Http\Resources\V1\StudentProfileResource;
 use App\Models\StudentProfile;
 use App\Services\V1\FileService;
+use Dedoc\Scramble\Attributes\ExcludeRouteFromDocs;
+use Dedoc\Scramble\Attributes\Group;
 
+#[Group('Student')]
 class StudentProfileController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
+    #[ExcludeRouteFromDocs]
     public function index()
     {
         //
     }
 
     /**
-     * Returns 422 if validation fail.
-     * Returns StudentProfileResource if student profile created successfully.
+     * Complete Student profile
      */
     public function store(SaveStudentProfileRequest $request, FileService $fileService)
     {
@@ -55,7 +58,7 @@ class StudentProfileController extends Controller
     }
 
     /**
-     * Display the specified resource.
+     * Get Student profile details
      */
     public function show(StudentProfile $student)
     {
@@ -74,7 +77,7 @@ class StudentProfileController extends Controller
     }
 
     /**
-     * Update the specified resource in storage.
+     * Update Student profile
      */
     public function update(SaveStudentProfileRequest $request, FileService $fileService)
     {
@@ -112,7 +115,7 @@ class StudentProfileController extends Controller
     }
 
     /**
-     * Remove the specified resource from storage.
+     * Delete student profile
      */
     public function destroy(StudentProfile $student)
     {
