@@ -1,0 +1,61 @@
+# Create a batch
+POST {{host}}/api/{{version}}/institute/1/batches
+Accept: application/json
+Authorization: Bearer {{api_token}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="name"
+
+Test
+--WebAppBoundary
+Content-Disposition: form-data; name="description"
+
+test description
+--WebAppBoundary
+Content-Disposition: form-data; name="image"
+
+
+--WebAppBoundary
+Content-Disposition: form-data; name="capacity"
+
+12
+--WebAppBoundary
+Content-Disposition: form-data; name="mode"
+
+offline
+--WebAppBoundary
+Content-Disposition: form-data; name="status"
+
+running
+--WebAppBoundary
+Content-Disposition: form-data; name="duration"
+
+
+--WebAppBoundary
+Content-Disposition: form-data; name="startDate"
+
+
+--WebAppBoundary
+Content-Disposition: form-data; name="endDate"
+
+
+--WebAppBoundary
+Content-Disposition: form-data; name="currentPrice"
+
+
+--WebAppBoundary--
+
+###
+
+# Enroll and student in a batch
+POST {{host}}/api/{{version}}/batches/1/student
+Accept: 'application/json
+Authorization: Bearer 1|MplTiodMlLKWBF9rtsglR72y0Lve5dW5ZXZpMxnTc335d8d7
+Content-Type: 'application/json
+
+{
+    "id": 1
+}
+
+

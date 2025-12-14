@@ -5,7 +5,7 @@ Accept: application/json
 Content-Type: application/json
 
 {
-    "email": "kushal.saha@example.com",
+    "email": "kushal.saha@outlook.com",
     "password": "password"
 }
 
@@ -18,7 +18,7 @@ Content-Type: application/json
 
 {
     "name": "Kushal Saha",
-    "email": "kushal.saha@example.com",
+    "email": "kushal.saha@outlook.com",
     "password": "password",
     "password_confirmation": "password"
 }
@@ -30,8 +30,8 @@ Accept: application/json
 Content-Type: application/json
 
 {
-    "email": "kushal.saha@example.com",
-    "otp": 900223
+    "email": "kushal.saha@outlook.com",
+    "otp": 674485
 }
 
 ###
@@ -41,7 +41,7 @@ Accept: application/json
 Content-Type: application/json
 
 {
-    "email": "kushal.saha@example.com"
+    "email": "kushal.saha@gmail.com"
 }
 
 ###

@@ -1,0 +1,12 @@
+
+# Assign current user's role
+POST {{host}}/api/{{version}}/user/profile/roles
+Accept: application/json
+Authorization: Bearer {{api_token}}
+Content-Type: application/json
+
+{
+    "role": "teacher"
+}
+
+###
