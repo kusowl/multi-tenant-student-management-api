@@ -18,5 +18,5 @@ Route::group(['prefix' => 'v1', 'namespace' => 'App\Http\Controllers\V1'], funct
     require __DIR__.'/V1/auth/guest.php';
     require __DIR__.'/V1/profile/profile.php';
     require __DIR__.'/V1/institute/batch.php';
-    require __DIR__.'/V1/batch/student.php';
+    require __DIR__.'/V1/batch/enroll.php';
 });

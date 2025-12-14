@@ -29,7 +29,7 @@ class Batch extends Model
         'recorded_at',
     ];
 
-    public function instituteProfile(): BelongsTo
+    public function institute(): BelongsTo
     {
         return $this->belongsTo(InstituteProfile::class);
     }
@@ -42,5 +42,10 @@ class Batch extends Model
     public function students(): BelongsToMany
     {
         return $this->belongsToMany(StudentProfile::class);
+    }
+
+    public function teachers(): BelongsToMany
+    {
+        return $this->belongsToMany(TeacherProfile::class);
     }
 }

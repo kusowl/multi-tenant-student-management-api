@@ -34,7 +34,7 @@ class BatchStudentController extends Controller
         $validated = $request->validated();
 
         // Current authenticated user belongs to same institute as the batch is in.
-        if ($request->user()->instituteProfile()->id !== $batch->instituteProfile()->id) {
+        if ($request->user()->instituteProfile()->id !== $batch->institute()->id) {
             return response()->json(['message' => 'You cannot perform this action.'], 400);
         }
 

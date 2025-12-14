@@ -24,7 +24,7 @@ class StoreStudentInBatch extends FormRequest
     public function rules(): array
     {
         return [
-            'id' => ['required', 'integer', 'exists:user,id'],
+            'id' => ['required', 'integer', 'exists:student_profiles,id'],
         ];
     }
 }
