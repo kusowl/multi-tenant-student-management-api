@@ -61,6 +61,9 @@ class AuthenticatedUserController extends Controller
 
     }
 
+    /**
+     * Log out a user.
+     */
     public function destroy(Request $request)
     {
         // Delete the current access token of the logged-in user.
@@ -86,6 +89,9 @@ class AuthenticatedUserController extends Controller
         }
     }
 
+    /**
+     * Get details of currently logged-in user
+     */
     public function show()
     {
         return response()->json([
