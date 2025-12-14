@@ -1,7 +1,12 @@
 <?php
 
+use App\Enums\Roles;
 use App\Http\Controllers\V1\Institute\BatchController;
+use App\Http\Middleware\EnsureProfileIsComplete;
 use Illuminate\Support\Facades\Route;
 
-// TODO: add permission middleware
-Route::apiResource('institute.batches', BatchController::class)->middleware('auth:sanctum');
+Route::apiResource('institute.batches', BatchController::class)
+    ->middleware([
+        'auth:sanctum',
+        EnsureProfileIsComplete::class.':'.Roles::Institute->value,
+    ]);
